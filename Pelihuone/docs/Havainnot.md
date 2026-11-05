@@ -2,4 +2,3 @@
 -Tilassa puhdistusliinoja pintojen pyyhintään.
 -Koneiden numeroinnit, varauksessa on ilmoitettava koneen numero.
 -Toivepyyntö peleille järjestelmän ylläpitäjille.
--Wifin salasana seinälle.

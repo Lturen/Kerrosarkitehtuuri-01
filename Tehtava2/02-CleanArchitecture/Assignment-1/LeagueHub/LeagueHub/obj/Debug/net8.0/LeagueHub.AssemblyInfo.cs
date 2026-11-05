@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("LeagueHub")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0d4f2f8d9bebb55cc64361ee8fc6f3e2a47fb801")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b6b15011b2607b9a08ac14d6f70d22b111b4d7bd")]
 [assembly: System.Reflection.AssemblyProductAttribute("LeagueHub")]
 [assembly: System.Reflection.AssemblyTitleAttribute("LeagueHub")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
