@@ -1,0 +1,64 @@
+# .gitignore — Pelihuone
+# Backend: C# (.NET 10), EF Core + SQLite. Frontend: React + TypeScript (Vite) kansiossa web/.
+# Mallit toimivat kaikissa alikansioissa, koska ne eivät ala kauttaviivalla.
+
+# --- Salaisuudet ---
+# Backendin salaisuudet (SMTP-tunnukset, kirjautumiskoodin suola) ovat `dotnet user-secrets`:ssä,
+# joka on käyttäjän kotikansiossa eikä repossa. Nämä estävät vahingossa tehdyt paikalliset kopiot.
+appsettings.*.local.json
+secrets.json
+# Frontendin ympäristöasetukset (web/.env.local). Vain esimerkkitiedosto viedään gitiin.
+.env
+.env.*
+!.env.example
+# Avaimet ja varmenteet
+*.pem
+*.key
+*.pfx
+*.p12
+
+# --- SQLite-tietokanta (ADR 0001) ---
+# Tiedosto syntyy käynnistyksessä ja sisältää käyttäjien tiedot. Ei gitiin.
+# EF Coren Migrations/-kansio VIEDÄÄN gitiin.
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# --- .NET-buildin tulosteet ---
+bin/
+obj/
+*.user
+*.suo
+*.userprefs
+*.rsuser
+
+# --- .NET-testit ---
+TestResults/
+*.trx
+coverage*.json
+coverage*.xml
+*.coverage
+
+# --- Frontend (web/) ---
+node_modules/
+dist/
+*.tsbuildinfo
+.vite/
+coverage/
+
+# --- Lokit ---
+logs/
+*.log
+npm-debug.log*
+
+# --- Editorit ja käyttöjärjestelmä ---
+.vs/
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.swp
+.DS_Store
+Thumbs.db

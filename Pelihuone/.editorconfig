@@ -1,0 +1,113 @@
+# .editorconfig — Pelihuone
+# Säännöt tulevat docs/arkkitehtuuri.md:n osiosta Konventiot. `dotnet format` ja `dotnet build` lukevat tämän tiedoston.
+# VS Code tarvitsee laajennuksen "EditorConfig for VS Code" ja C#-säännöille C# Dev Kitin.
+
+root = true
+
+# ---------------------------------------------------------------
+# Kaikki tiedostot
+# ---------------------------------------------------------------
+[*]
+charset = utf-8
+end_of_line = lf
+indent_style = space
+indent_size = 2
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.md]
+trim_trailing_whitespace = false
+
+# Projektitiedostot ja XML (csproj, props, sln-tiedostot)
+[*.{csproj,props,targets,xml,config}]
+indent_size = 2
+
+# ---------------------------------------------------------------
+# C#: 4 välilyöntiä (arkkitehtuuri.md, Muotoilu)
+# ---------------------------------------------------------------
+[*.cs]
+indent_size = 4
+
+# --- Ei var-avainsanaa: tyyppi aina näkyviin ---
+csharp_style_var_for_built_in_types = false:error
+csharp_style_var_when_type_is_apparent = false:error
+csharp_style_var_elsewhere = false:error
+
+# --- File-scoped namespace (namespace Pelihuone.Domain.Bookings;) ---
+csharp_style_namespace_declarations = file_scoped:error
+
+# --- Aaltosulkeet aina, myös yksirivisissä if-lauseissa ---
+csharp_prefer_braces = true:error
+
+# --- Ei this.-etuliitettä ---
+dotnet_style_qualification_for_field = false:error
+dotnet_style_qualification_for_property = false:error
+dotnet_style_qualification_for_method = false:error
+dotnet_style_qualification_for_event = false:error
+
+# --- using-rivit tiedoston alussa, aakkosjärjestyksessä ---
+csharp_using_directive_placement = outside_namespace:error
+dotnet_sort_system_directives_first = false
+dotnet_separate_import_directive_groups = false
+
+# --- Aaltosulkeet omille riveilleen (Microsoftin käytäntö) ---
+csharp_new_line_before_open_brace = all
+csharp_new_line_before_else = true
+csharp_new_line_before_catch = true
+csharp_new_line_before_finally = true
+
+# --- Puuttuva XML-kommentti julkisesta jäsenestä on virhe ---
+dotnet_diagnostic.CS1591.severity = error
+
+# --- Nimeäminen (.NET-nimeämisohjeet) ---
+# Rajapinnat: I-etuliite (IClock, IBookingRepository)
+dotnet_naming_rule.interfaces_begin_with_i.symbols = interface_symbols
+dotnet_naming_rule.interfaces_begin_with_i.style = prefix_i_style
+dotnet_naming_rule.interfaces_begin_with_i.severity = error
+dotnet_naming_symbols.interface_symbols.applicable_kinds = interface
+dotnet_naming_style.prefix_i_style.required_prefix = I
+dotnet_naming_style.prefix_i_style.capitalization = pascal_case
+
+# Tyypit ja julkiset jäsenet: PascalCase
+dotnet_naming_rule.types_pascal.symbols = type_symbols
+dotnet_naming_rule.types_pascal.style = pascal_style
+dotnet_naming_rule.types_pascal.severity = error
+dotnet_naming_symbols.type_symbols.applicable_kinds = class, struct, enum, delegate
+dotnet_naming_style.pascal_style.capitalization = pascal_case
+
+dotnet_naming_rule.members_pascal.symbols = member_symbols
+dotnet_naming_rule.members_pascal.style = pascal_style
+dotnet_naming_rule.members_pascal.severity = error
+dotnet_naming_symbols.member_symbols.applicable_kinds = method, property, event
+dotnet_naming_symbols.member_symbols.applicable_accessibilities = *
+
+# Asynkroniset metodit: Async-pääte (CommitAsync)
+dotnet_naming_rule.async_methods_end_with_async.symbols = async_method_symbols
+dotnet_naming_rule.async_methods_end_with_async.style = async_suffix_style
+dotnet_naming_rule.async_methods_end_with_async.severity = error
+dotnet_naming_symbols.async_method_symbols.applicable_kinds = method
+dotnet_naming_symbols.async_method_symbols.required_modifiers = async
+dotnet_naming_style.async_suffix_style.required_suffix = Async
+dotnet_naming_style.async_suffix_style.capitalization = pascal_case
+
+# Yksityiset kentät: _camelCase
+dotnet_naming_rule.private_fields_underscore.symbols = private_field_symbols
+dotnet_naming_rule.private_fields_underscore.style = underscore_camel_style
+dotnet_naming_rule.private_fields_underscore.severity = error
+dotnet_naming_symbols.private_field_symbols.applicable_kinds = field
+dotnet_naming_symbols.private_field_symbols.applicable_accessibilities = private
+dotnet_naming_style.underscore_camel_style.required_prefix = _
+dotnet_naming_style.underscore_camel_style.capitalization = camel_case
+
+# Parametrit ja paikalliset muuttujat: camelCase
+dotnet_naming_rule.locals_camel.symbols = local_symbols
+dotnet_naming_rule.locals_camel.style = camel_style
+dotnet_naming_rule.locals_camel.severity = error
+dotnet_naming_symbols.local_symbols.applicable_kinds = parameter, local
+dotnet_naming_style.camel_style.capitalization = camel_case
+
+# Testiprojekteissa nimet ovat muotoa Metodi_Tilanne_Lopputulos (arkkitehtuuri.md),
+# joten alaviivat sallitaan testimetodeissa.
+[tests/**/*.cs]
+dotnet_naming_rule.members_pascal.severity = none
+dotnet_diagnostic.CA1707.severity = none
